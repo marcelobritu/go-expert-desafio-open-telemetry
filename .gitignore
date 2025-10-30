@@ -1,0 +1,75 @@
+# Variáveis de ambiente e segredos
+.env
+*.env
+!env.example
+*.key
+*.pem
+*.crt
+
+# Binários Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/service-a/main
+/service-b/main
+/service-a/service-a
+/service-b/service-b
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Testes
+coverage.txt
+coverage.html
+*.cover
+
+# Dependências
+vendor/
+
+# IDEs e Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+.classpath
+
+# Sistema Operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporários
+tmp/
+temp/
+*.tmp
+*.bak
+*.cache
+
+# Docker (volumes e dados locais)
+# Não ignorar docker-compose.yml!
+
+# Dados locais do Zipkin (se houver)
+zipkin-data/
+
+# Node modules (se adicionar frontend futuramente)
+node_modules/
+
+# Build artifacts
+dist/
+build/
+
