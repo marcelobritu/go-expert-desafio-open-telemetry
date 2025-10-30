@@ -128,7 +128,7 @@ docker-compose down -v
 
 - Go 1.21
 - Chi Router
-- Viper (configuração)
+- godotenv (configuração)
 - OpenTelemetry SDK
 - Zipkin
 - Docker & Docker Compose

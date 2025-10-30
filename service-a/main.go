@@ -13,7 +13,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
-	"github.com/spf13/viper"
+	"github.com/joho/godotenv"
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -64,16 +64,9 @@ func validateCEP(cep string) bool {
 }
 
 func main() {
-	// Configuração do Viper
-	viper.SetConfigName("config")
-	viper.SetConfigType("yaml")
-	viper.AddConfigPath(".")
-	viper.SetDefault("service_b_url", "http://service-b:8081")
-	viper.SetDefault("port", "8080")
-	viper.AutomaticEnv()
-
-	if err := viper.ReadInConfig(); err != nil {
-		log.Printf("Aviso: Não foi possível ler o arquivo de configuração: %v", err)
+	// Carregar variáveis do arquivo .env
+	if err := godotenv.Load(); err != nil {
+		log.Printf("Aviso: Não foi possível ler o arquivo .env: %v", err)
 	}
 
 	// Inicializar tracer
@@ -122,7 +115,10 @@ func main() {
 		}
 
 		// Fazer requisição para o Serviço B
-		serviceBURL := viper.GetString("service_b_url")
+		serviceBURL := os.Getenv("SERVICE_B_URL")
+		if serviceBURL == "" {
+			serviceBURL = "http://service-b:8081"
+		}
 		span.SetAttributes(attribute.String("service_b_url", serviceBURL))
 
 		ctx, forwardSpan := tracer.Start(ctx, "forward-to-service-b")
@@ -178,9 +174,9 @@ func main() {
 		w.Write([]byte(`{"status":"ok"}`))
 	})
 
-	port := viper.GetString("port")
-	if envPort := os.Getenv("PORT"); envPort != "" {
-		port = envPort
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080"
 	}
 
 	log.Printf("Serviço A rodando na porta %s", port)
